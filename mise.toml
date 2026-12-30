@@ -29,13 +29,3 @@ outputs = ["node_modules/.package-lock.json"]
 description = "開発サーバーを起動する"
 depends = ["install"]
 run = "npm run start"
-
-[tasks.lint]
-description = "文書を検査する"
-depends = ["install"]
-run = "npm run lint"
-
-[tasks.build]
-description = "公開用のファイルを build/ に出力する"
-depends = ["install"]
-run = "npm run build"
