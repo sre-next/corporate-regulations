@@ -15,12 +15,20 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          node-version: 22
-          cache: "npm"
+          version: 2026.10.17
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: ${{ runner.os }}-npm-
+      # キーがあると Takumi Guard の上限が上がる。fork からの PR では空になり、匿名で取得する
+      - name: Set Takumi Guard token
+        env:
+          TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
+        run: '[ -z "$TAKUMI_GUARD_TOKEN" ] || printf "registry=https://npm.flatt.tech/\n//npm.flatt.tech/:_authToken=%s\n" "$TAKUMI_GUARD_TOKEN" >> ~/.npmrc'
       - name: Install Dependencies
-        run: npm install --legacy-peer-deps
-        #run: npm install
+        run: npm ci --legacy-peer-deps
       - name: Lint
         run: npm run lint
