@@ -1,6 +1,8 @@
 [settings]
 # 全体設定で自動インストールを切っていても、`mise run` だけで道具がそろうようにする
 auto_install = true
+# 公開から7日たっていない版は選ばない。悪性パッケージは公開直後に見つかることが多いため
+minimum_release_age = "7d"
 
 # パッケージは Takumi Guard（悪性パッケージを止めるプロキシ）から取得する。https://shisho.dev/docs/ja/t/guard/
 # crates.io と Packagist は環境変数で設定できないため、使うときに設定ファイルを足す
@@ -15,6 +17,10 @@ PIP_INDEX_URL = "https://pypi.flatt.tech/simple/"
 BUNDLE_MIRROR__ALL = "https://rubygems.flatt.tech/"
 # ",direct" を付けると Guard を通らずに取得できてしまう
 GOPROXY = "https://golang.flatt.tech"
+# 上の7日は mise で入れるツールだけに効くため、パッケージにも同じ日数を指定する。npm 11.9 以前は無視する
+npm_config_min_release_age = "7"
+pnpm_config_minimum_release_age = "10080"
+UV_EXCLUDE_NEWER = "7 days"
 
 [tools]
 node = "22.24.0"
