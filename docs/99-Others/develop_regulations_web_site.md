@@ -22,7 +22,7 @@ main ブランチが[公開サイト](https://regulations.sre-next.org)と同期
 
 ## ローカル開発
 
-[本リポジトリ](https://github.com/sre-next/corporate-regulations)をクローンし、 `npm install`後に、 `npm run start`することで、開発環境が立ち上がります。
+[本リポジトリ](https://github.com/sre-next/corporate-regulations)をクローンし、[mise](https://mise.jdx.dev/) が入っている環境で`mise run dev`を実行すると、開発環境が立ち上がります。Node.js とパッケージは自動でそろいます。
 フォルダー名やドキュメントのファイル名の変更をする際は、一度開発環境を停止してから変更しないとエラーが出ます。
 
 Docusaurus を使ったサイト開発方法について、詳しくは Docusaurus の[ドキュメント](https://docusaurus.io/docs/category/getting-started)を参照してください。
