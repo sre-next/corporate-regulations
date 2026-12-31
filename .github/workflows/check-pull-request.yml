@@ -27,7 +27,7 @@ jobs:
       - name: Set Takumi Guard token
         env:
           TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
-        run: '[ -z "$TAKUMI_GUARD_TOKEN" ] || printf "registry=https://npm.flatt.tech/\n//npm.flatt.tech/:_authToken=%s\n" "$TAKUMI_GUARD_TOKEN" >> ~/.npmrc'
+        run: npm config set registry=https://npm.flatt.tech/ "//npm.flatt.tech/:_authToken=$TAKUMI_GUARD_TOKEN"
       - name: Install Dependencies
         run: npm ci --legacy-peer-deps
       - name: Lint
